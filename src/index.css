@@ -1,0 +1,10 @@
+header a.btn {
+    text-decoration: none;
+    color: rgb(99, 95, 95);
+
+}
+
+header a.btn:hover {
+    transform: scale(1.1);
+    color: white;
+}
