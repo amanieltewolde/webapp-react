@@ -3,6 +3,7 @@ import HomePage from "./pages/HomePage"
 import AboutPage from "./pages/AboutPage"
 import SongsPage from "./pages/SongsPage"
 import AppLayout from "./layouts/AppLayout"
+import NotFound from "./pages/NotFound"
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/songs" element={<SongsPage />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

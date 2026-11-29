@@ -1,7 +1,7 @@
 export const pagesRoutes = [
     {
         path: '/',
-        label: 'Homepage',
+        label: 'Home',
     },
     {
         path: '/songs',
