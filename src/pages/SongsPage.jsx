@@ -33,7 +33,7 @@ export default function SongsPage() {
                                     <p className="card-text">{song.artist}</p>
                                     <span className="badge rounded-pill">{song.genre.name}</span>
                                     <div className="text-end">
-                                        <Link to={`${backendApi}songs/${song.id}`} className="btn btn-outline-secondary">More info</Link>
+                                        <Link to={`/songs/${song.id}`} className="btn btn-outline-secondary">More info</Link>
                                     </div>
                                 </div>
                             </div>
