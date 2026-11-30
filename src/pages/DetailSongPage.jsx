@@ -1,14 +1,30 @@
 import { ArrowUp } from "lucide-react";
 import { EighthNotes } from "lucide-react";
 import { ArrowDown } from "lucide-react";
+import { useEffect } from "react";
 import { useState } from "react";
+import { backendApi } from "../lib/utilities/vars";
+import { useParams } from "react-router";
 
 export default function DetailSongPage() {
+    const { id } = useParams()
+
     const [isLyricsVisible, setIsLyricsVisible] = useState(false)
 
     const handleIsLyricsVisible = () => {
         setIsLyricsVisible(!isLyricsVisible)
     }
+
+    useEffect(() => {
+        async function getDetailSong() {
+            const response = await fetch(`${backendApi}songs/${id}`);
+
+            const data = await response.json();
+            console.log(data)
+        }
+
+        getDetailSong()
+    }, [id])
 
     return (
         <section className="flex-grow-1 bg-success">
