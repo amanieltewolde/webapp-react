@@ -11,4 +11,6 @@ export const pagesRoutes = [
         path: '/about',
         label: 'About',
     },
-]
+];
+
+export const backendApi = 'http://localhost:3000/';

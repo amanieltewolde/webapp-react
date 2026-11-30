@@ -1,6 +1,20 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
+import { backendApi } from "../lib/utilities/vars";
 
 export default function SongsPage() {
+    useEffect(() => {
+        async function getSongs() {
+            const response = await fetch(`${backendApi}songs`);
+
+            const data = await response.json()
+            console.log(data)
+        }
+
+        getSongs()
+    }, [])
+
+
     return (
         <section className="flex-grow-1 bg-dark-subtle d-flex justify-content-center px-3">
             <h2 className="fs-1 flex-grow-1">Catalogo Brani</h2>
