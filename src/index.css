@@ -8,3 +8,14 @@ header a.btn:hover {
     transform: scale(1.1);
     color: white;
 }
+
+div.card:hover {
+    /* border-color: rgb(34, 133, 190);
+    border-width: 2; */
+    transform: translateY(-3px);
+    box-shadow: 0 3px 5px rgb(34, 133, 190);
+}
+
+span.badge {
+    background-color: rgb(34, 133, 190);
+}
