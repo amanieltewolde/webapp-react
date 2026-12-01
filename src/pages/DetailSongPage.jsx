@@ -5,10 +5,14 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { backendApi } from "../lib/utilities/vars";
 import { useNavigate, useParams } from "react-router";
+import Loader from "../components/Loader";
 
 export default function DetailSongPage() {
     const { id } = useParams()
     const navigate = useNavigate()
+
+    const [isLoading, setIsLoading] = useState(false)
+
 
     const [song, setSong] = useState({
         title: '',
@@ -28,7 +32,12 @@ export default function DetailSongPage() {
 
     useEffect(() => {
         async function getDetailSong() {
+            setIsLoading(true)
             try {
+
+                // Fake delay
+                await new Promise(resolve => setTimeout(resolve, 3000));
+
                 const response = await fetch(`${backendApi}songs/${id}`);
                 if (!response.ok) {
                     if (response.status === 400 || response.status === 404) {
@@ -41,6 +50,8 @@ export default function DetailSongPage() {
                 setSong(data)
             } catch (e) {
                 console.log(e.message)
+            } finally {
+                setIsLoading(false)
             }
         }
 
@@ -48,33 +59,39 @@ export default function DetailSongPage() {
     }, [id, navigate])
 
     return (
-        <section className="flex-grow-1 bg-success">
-            <div className="container  border my-3 rounded-4 shadow-sm">
-                <div className="card-body">
-                    <div className="my-2 p-3 d-flex align-items-center gap-5">
-                        <EighthNotes size={200} />
-                        <div className="flex-grow-1">
-                            <span className="fw-bold">Brano</span>
-                            <h3 className="card-title fw-bold display-1">{song.title}</h3>
-                            <p>{song.releaseDate}</p>
-                            <p className="text-end">{song.genre.name}</p>
+        <section className={`flex-grow-1 bg-dark-subtle ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
+            {isLoading ?
+                <Loader />
+                :
+                <>
+                    <div className="container  border my-3 rounded-4 shadow-sm">
+                        <div className="card-body">
+                            <div className="my-2 p-3 d-flex align-items-center gap-5">
+                                <EighthNotes size={200} />
+                                <div className="flex-grow-1">
+                                    <span className="fw-bold">Brano</span>
+                                    <h3 className="card-title fw-bold display-1">{song.title}</h3>
+                                    <p>{song.releaseDate}</p>
+                                    <p className="text-end">{song.genre.name}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div className="d-flex">
-                <div className="d-flex flex-column align-items-center w-50 m-2">
-                    <button onClick={handleIsLyricsVisible} className="align-self-start btn fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</button>
-                    {isLyricsVisible && <p className="card-text w-50">{song.lyrics}</p>}
-                </div>
-                <div className="d-flex flex-column">
-                    <div>
-                        <span className="fw-bold">Artista</span>
-                        <p>{song.artist}</p>
+                    <div className="d-flex">
+                        <div className="d-flex flex-column align-items-center w-50 m-2">
+                            <button onClick={handleIsLyricsVisible} className="align-self-start btn fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</button>
+                            {isLyricsVisible && <p className="card-text w-50">{song.lyrics}</p>}
+                        </div>
+                        <div className="d-flex flex-column">
+                            <div>
+                                <span className="fw-bold">Artista</span>
+                                <p>{song.artist}</p>
+                            </div>
+                            <div></div>
+                        </div>
                     </div>
-                    <div></div>
-                </div>
-            </div>
+                </>
+            }
         </section>
     )
 }
