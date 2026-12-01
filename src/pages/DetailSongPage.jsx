@@ -36,12 +36,13 @@ export default function DetailSongPage() {
             try {
 
                 // Fake delay
-                await new Promise(resolve => setTimeout(resolve, 3000));
+                // await new Promise(resolve => setTimeout(resolve, 3000));
 
                 const response = await fetch(`${backendApi}songs/${id}`);
                 if (!response.ok) {
                     if (response.status === 400 || response.status === 404) {
                         navigate('/songs');
+                        return
                     } else {
                         throw new Error('Ci dispiace, qualcosa è andato storto nel caricamento dei dati.\nRiprova più tardi')
                     }
@@ -59,27 +60,25 @@ export default function DetailSongPage() {
     }, [id, navigate])
 
     return (
-        <section className={`flex-grow-1 bg-dark-subtle ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
+        <section className={`flex-grow-1 bg-success bg-opacity-75 bg-gradient ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
             {isLoading ?
                 <Loader />
                 :
-                <>
-                    <div className="container  border my-3 rounded-4 shadow-sm">
-                        <div className="card-body">
-                            <div className="my-2 p-3 d-flex align-items-center gap-5">
-                                <EighthNotes size={200} />
-                                <div className="flex-grow-1">
-                                    <span className="fw-bold">Brano</span>
-                                    <h3 className="card-title fw-bold display-1">{song.title}</h3>
-                                    <p>{song.releaseDate}</p>
-                                    <p className="text-end">{song.genre.name}</p>
-                                </div>
+                <div className="container border my-3 rounded-4 text-bg-dark bg-gradient">
+                    <div className="card-body">
+                        <div className="my-2 p-3 d-flex align-items-center gap-5">
+                            <EighthNotes size={200} />
+                            <div className="flex-grow-1">
+                                <span className="fw-bold">Brano</span>
+                                <h3 className="card-title fw-bold display-1">{song.title}</h3>
+                                <p>{song.releaseDate}</p>
+                                <p className="text-end">{song.genre.name}</p>
                             </div>
                         </div>
                     </div>
                     <div className="d-flex">
                         <div className="d-flex flex-column align-items-center w-50 m-2">
-                            <button onClick={handleIsLyricsVisible} className="align-self-start btn fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</button>
+                            <span onClick={handleIsLyricsVisible} className="align-self-start fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</span>
                             {isLyricsVisible && <p className="card-text w-50">{song.lyrics}</p>}
                         </div>
                         <div className="d-flex flex-column">
@@ -87,10 +86,9 @@ export default function DetailSongPage() {
                                 <span className="fw-bold">Artista</span>
                                 <p>{song.artist}</p>
                             </div>
-                            <div></div>
                         </div>
                     </div>
-                </>
+                </div>
             }
         </section>
     )
