@@ -4,10 +4,11 @@ import { ArrowDown } from "lucide-react";
 import { useEffect } from "react";
 import { useState } from "react";
 import { backendApi } from "../lib/utilities/vars";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
 export default function DetailSongPage() {
     const { id } = useParams()
+    const navigate = useNavigate()
 
     const [song, setSong] = useState({
         title: '',
@@ -27,14 +28,24 @@ export default function DetailSongPage() {
 
     useEffect(() => {
         async function getDetailSong() {
-            const response = await fetch(`${backendApi}songs/${id}`);
-
-            const data = await response.json();
-            setSong(data)
+            try {
+                const response = await fetch(`${backendApi}songs/${id}`);
+                if (!response.ok) {
+                    if (response.status === 400 || response.status === 404) {
+                        navigate('/songs');
+                    } else {
+                        throw new Error('Ci dispiace, qualcosa è andato storto nel caricamento dei dati.\nRiprova più tardi')
+                    }
+                }
+                const data = await response.json();
+                setSong(data)
+            } catch (e) {
+                console.log(e.message)
+            }
         }
 
         getDetailSong()
-    }, [id])
+    }, [id, navigate])
 
     return (
         <section className="flex-grow-1 bg-success">
