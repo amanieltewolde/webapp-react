@@ -8,11 +8,19 @@ export default function SongsPage() {
 
     useEffect(() => {
         async function getSongs() {
-            const response = await fetch(`${backendApi}songs`);
+            try {
+                const response = await fetch(`${backendApi}songs`);
 
-            const data = await response.json()
-            console.log(data)
-            setSongs(data)
+                if (!response.ok) {
+                    throw new Error('Ci dispiace, qualcosa è andato storto nel caricamento dei dati.\nRiprova più tardi')
+                }
+
+                const data = await response.json()
+                // console.log(data)
+                setSongs(data)
+            } catch (e) {
+                console.log(e.message)
+            }
         }
 
         getSongs()
