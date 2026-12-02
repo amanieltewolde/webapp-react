@@ -29,8 +29,15 @@ export default function NewSongPage() {
 
     async function handleSubmit(e) {
         e.preventDefault()
-        console.log(fields)
 
+        const response = await fetch(`${backendApi}songs`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
+        })
+        console.log(response)
     }
 
     return (
