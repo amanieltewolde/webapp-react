@@ -9,7 +9,7 @@ header a.btn:hover {
     color: white;
 }
 
-div.card:hover {
+#songs .card:hover {
     /* border-color: rgb(34, 133, 190);
     border-width: 2; */
     transform: translateY(-3px);

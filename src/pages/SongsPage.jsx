@@ -40,7 +40,7 @@ export default function SongsPage() {
         <section className="flex-grow-1 bg-dark-subtle d-flex justify-content-center px-3">
 
             <h2 className="fs-1 flex-grow-1">Catalogo Brani</h2>
-            <div className={`container rounded bg-black bg-gradient py-3 my-3 ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
+            <div id="songs" className={`container rounded bg-black bg-gradient py-3 my-3 ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
                 {isLoading ?
                     <Loader />
                     :
