@@ -1,8 +1,11 @@
 import { useEffect } from "react"
 import { useState } from "react"
 import { backendApi } from "../lib/utilities/vars"
+import { useNavigate } from "react-router"
 
 export default function NewSongPage() {
+    const navigate = useNavigate()
+
     const [fields, setFields] = useState({
         title: '',
         artist: '',
@@ -37,7 +40,9 @@ export default function NewSongPage() {
             },
             body: JSON.stringify(fields)
         })
-        console.log(response)
+        const data = await response.json()
+
+        navigate(`/songs/${data.id}`)
     }
 
     return (
