@@ -27,10 +27,16 @@ export default function NewSongPage() {
 
     }, [])
 
+    async function handleSubmit(e) {
+        e.preventDefault()
+        console.log(fields)
+
+    }
+
     return (
         <section className="flex-grow-1 bg-primary bg-opacity-75 bg-gradient p-3 d-flex flex-column align-items-center">
             <h2 className="fs-1 fw-bold">Aggiungi brani al catalogo</h2>
-            <form className="my-3 p-3 rounded-4 text-bg-dark bg-gradient">
+            <form onSubmit={handleSubmit} className="my-3 p-3 rounded-4 text-bg-dark bg-gradient">
                 <div className="mb-3 row">
                     <div className="col">
                         <label className="form-label" htmlFor="title">titolo del brano</label>
@@ -84,6 +90,10 @@ export default function NewSongPage() {
                     <div className="col-auto">
                         <textarea className="form-control" type="text" name="" id="lyrics" value={fields.lyrics} onChange={e => setFields(prev => ({ ...prev, lyrics: e.target.value }))} ></textarea>
                     </div>
+                </div>
+
+                <div className="d-grid col-6 mx-auto mt-5">
+                    <button className="btn text-bg-dark border rounded-3 bg-gradient">Aggiungi Brano</button>
                 </div>
             </form>
         </section>
