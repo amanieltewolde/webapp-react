@@ -1,7 +1,8 @@
+import { useEffect } from "react"
 import { useState } from "react"
+import { backendApi } from "../lib/utilities/vars"
 
 export default function NewSongPage() {
-
     const [fields, setFields] = useState({
         title: '',
         artist: '',
@@ -10,31 +11,81 @@ export default function NewSongPage() {
         genreId: 0,
     })
 
+    const [genres, setGenres] = useState([])
+
+    useEffect(() => {
+
+        async function getGenres() {
+            const response = await fetch(`${backendApi}genres`)
+
+            const data = await response.json()
+
+            setGenres(data)
+        }
+
+        getGenres()
+
+    }, [])
+
     return (
-        <section className="flex-grow-1 bg-primary bg-opacity-75 bg-gradient p-3">
-            <h2 className="display-3 fw-bold">Aggiungi brani al catalogo</h2>
-            <form className="container border my-3 p-3 rounded-4 text-bg-dark bg-gradient">
-                <div className="mb-3">
-                    <label className="form-label" htmlFor="title">titolo del brano</label>
-                    <input className="form-control" type="text" name="" id="title" value={fields.title} onChange={e => setFields(prev => ({ ...prev, title: e.target.value }))} />
+        <section className="flex-grow-1 bg-primary bg-opacity-75 bg-gradient p-3 d-flex flex-column align-items-center">
+            <h2 className="fs-1 fw-bold">Aggiungi brani al catalogo</h2>
+            <form className="my-3 p-3 rounded-4 text-bg-dark bg-gradient">
+                <div className="mb-3 row">
+                    <div className="col">
+                        <label className="form-label" htmlFor="title">titolo del brano</label>
+                    </div>
+                    <div className="col-auto">
+                        <input className="form-control" type="text" name="" id="title" required value={fields.title} onChange={e => setFields(prev => ({ ...prev, title: e.target.value }))} />
+                    </div>
                 </div>
 
-                <div className="mb-3">
-                    <label className="form-label" htmlFor="artist">Nome artista</label>
-                    <input className="form-control" type="text" name="" id="artist" value={fields.artist} onChange={e => setFields(prev => ({ ...prev, artist: e.target.value }))} />
+                <div className="mb-3 row">
+                    <div className="col">
+                        <label className="form-label" htmlFor="artist">Nome artista</label>
+                    </div>
+                    <div className="col-auto">
+                        <input className="form-control" type="text" name="" id="artist" required value={fields.artist} onChange={e => setFields(prev => ({ ...prev, artist: e.target.value }))} />
+                    </div>
                 </div>
 
-                <div className="mb-3">
-                    <label className="form-label" htmlFor="lyrics">testo del brano</label>
-                    <textarea className="form-control" type="text" name="" id="lyrics" value={fields.lyrics} onChange={e => setFields(prev => ({ ...prev, lyrics: e.target.value }))} ></textarea>
+
+                <div className="mb-3 row">
+                    <div className="col">
+                        <label className="form-label" htmlFor="releaseDate">Anno uscita brano</label>
+                    </div>
+                    <div className="col-auto">
+                        <input className="form-control" type="number" min={1900} max={new Date().getFullYear()} name="" id="releaseDate" required value={fields.releaseDate} onChange={e => setFields(prev => ({ ...prev, releaseDate: Number(e.target.value) }))} />
+                    </div>
                 </div>
 
-                <div className="mb-3">
-                    <label className="form-label" htmlFor="releaseDate">Anno uscita brano</label>
-                    <input className="form-control" type="number" min={1900} max={new Date().getFullYear()} name="" id="releaseDate" value={fields.releaseDate} onChange={e => setFields(prev => ({ ...prev, releaseDate: e.target.value }))} />
+                <div className="mb-3 row">
+                    <div className="col">
+                        <label htmlFor="genre">
+                            Genere
+                        </label>
+                    </div>
+                    <div className="col-auto">
+                        <select className="form-select" name="" id="genre" value={fields.genreId} onChange={e => setFields(prev => ({ ...prev, genreId: Number(e.target.value) }))} required>
+                            <option value="">scegli il genere</option>
+
+                            {genres.map(genre => (
+                                <option key={genre.id} value={genre.id}>{genre.name}</option>
+                            ))}
+
+                        </select>
+                    </div>
+                </div>
+
+                <div className="mb-3 row">
+                    <div className="col">
+                        <label className="form-label" htmlFor="lyrics">testo del brano</label>
+                    </div>
+                    <div className="col-auto">
+                        <textarea className="form-control" type="text" name="" id="lyrics" value={fields.lyrics} onChange={e => setFields(prev => ({ ...prev, lyrics: e.target.value }))} ></textarea>
+                    </div>
                 </div>
             </form>
-
         </section>
     )
 }
