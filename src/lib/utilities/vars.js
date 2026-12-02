@@ -11,6 +11,10 @@ export const pagesRoutes = [
         path: '/about',
         label: 'About',
     },
+    {
+        path: '/new-song',
+        label: 'Add song',
+    },
 ];
 
 export const backendApi = 'http://localhost:3000/';
