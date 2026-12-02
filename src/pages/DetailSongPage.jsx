@@ -6,6 +6,7 @@ import { useState } from "react";
 import { backendApi } from "../lib/utilities/vars";
 import { useNavigate, useParams } from "react-router";
 import Loader from "../components/Loader";
+import DeleteSong from "../components/features/DeleteSong";
 
 export default function DetailSongPage() {
     const { id } = useParams()
@@ -64,31 +65,36 @@ export default function DetailSongPage() {
             {isLoading ?
                 <Loader />
                 :
-                <div className="container border my-3 rounded-4 text-bg-dark bg-gradient">
-                    <div className="card-body">
-                        <div className="my-2 p-3 d-flex align-items-center gap-5">
-                            <EighthNotes size={200} />
-                            <div className="flex-grow-1">
-                                <span className="fw-bold">Brano</span>
-                                <h3 className="card-title fw-bold display-1">{song.title}</h3>
-                                <p>{song.releaseDate}</p>
-                                <p className="text-end">{song.genre.name}</p>
+                <>
+                    <div className="position-relative container card border my-3 rounded-4 text-bg-dark bg-gradient">
+                        <div className="card-body">
+                            <div className="my-2 p-3 d-flex align-items-center gap-5">
+                                <EighthNotes size={200} />
+                                <div className="flex-grow-1">
+                                    <span className="fw-bold">Brano</span>
+                                    <h3 className="card-title fw-bold display-1">{song.title}</h3>
+                                    <p>{song.releaseDate}</p>
+                                    <p className="text-end">{song.genre.name}</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="d-flex">
-                        <div className="d-flex flex-column align-items-center w-50 m-2">
-                            <span onClick={handleIsLyricsVisible} className="align-self-start fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</span>
-                            {isLyricsVisible && <p className="card-text w-50">{song.lyrics}</p>}
-                        </div>
-                        <div className="d-flex flex-column">
-                            <div>
-                                <span className="fw-bold">Artista</span>
-                                <p>{song.artist}</p>
+                        <div className="d-flex">
+                            <div className="d-flex flex-column align-items-center w-50 m-2">
+                                <span onClick={handleIsLyricsVisible} className="align-self-start fw-bold">Lyrics {isLyricsVisible ? <ArrowUp size={15} /> : <ArrowDown size={15} />}</span>
+                                {isLyricsVisible && <p className="card-text w-50">{song.lyrics}</p>}
+                            </div>
+                            <div className="d-flex flex-column">
+                                <div>
+                                    <span className="fw-bold">Artista</span>
+                                    <p>{song.artist}</p>
+                                </div>
                             </div>
                         </div>
+                        <div className="position-absolute top-100 start-50 mt-3">
+                            <DeleteSong />
+                        </div>
                     </div>
-                </div>
+                </>
             }
         </section>
     )
