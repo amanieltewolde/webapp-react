@@ -91,7 +91,7 @@ export default function DetailSongPage() {
                             </div>
                         </div>
                         <div className="position-absolute top-100 start-50 mt-3">
-                            <DeleteSong />
+                            <DeleteSong id={id} />
                         </div>
                     </div>
                 </>

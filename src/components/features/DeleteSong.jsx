@@ -1,8 +1,17 @@
 import { Trash } from "lucide-react";
+import { backendApi } from "../../lib/utilities/vars";
 
-export default function DeleteSong() {
+export default function DeleteSong({ id }) {
 
-    const handleDelete = e => e.preventDefault();
+
+    const handleDelete = async (e) => {
+        e.preventDefault();
+
+        const response = await fetch(`${backendApi}songs/${id}`, {
+            method: 'DELETE',
+        })
+        console.log(response.status)
+    }
 
     return (
         <form onSubmit={handleDelete}>
