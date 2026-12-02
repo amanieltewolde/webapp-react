@@ -37,7 +37,7 @@ export default function DetailSongPage() {
             try {
 
                 // Fake delay
-                // await new Promise(resolve => setTimeout(resolve, 3000));
+                await new Promise(resolve => setTimeout(resolve, 3000));
 
                 const response = await fetch(`${backendApi}songs/${id}`);
                 if (!response.ok) {
@@ -61,12 +61,12 @@ export default function DetailSongPage() {
     }, [id, navigate])
 
     return (
-        <section className={`flex-grow-1 bg-success bg-opacity-75 bg-gradient ${isLoading ? 'd-flex justify-content-center align-items-center' : ''}`}>
+        <section className='flex-grow-1 bg-success bg-opacity-75 bg-gradient d-flex flex-column  align-items-center justify-content-center'>
             {isLoading ?
                 <Loader />
                 :
                 <>
-                    <div className="position-relative container card border my-3 rounded-4 text-bg-dark bg-gradient">
+                    <div className="container card border my-3 rounded-4 text-bg-dark bg-gradient">
                         <div className="card-body">
                             <div className="my-2 p-3 d-flex align-items-center gap-5">
                                 <EighthNotes size={200} />
@@ -90,10 +90,8 @@ export default function DetailSongPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="position-absolute top-100 start-50 mt-3">
-                            <DeleteSong id={id} />
-                        </div>
                     </div>
+                    <DeleteSong id={id} />
                 </>
             }
         </section>
