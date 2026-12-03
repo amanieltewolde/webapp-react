@@ -28,7 +28,7 @@ export default function DeleteSong({ id, navigate }) {
     }
 
     return (
-        <form className="mb-3" onSubmit={handleDelete}>
+        <form onSubmit={handleDelete}>
             <button type="submit" className="btn border text-bg-secondary bg-gradient"><Trash /></button>
         </form>
     )

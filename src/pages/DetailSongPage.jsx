@@ -4,16 +4,16 @@ import { ArrowDown } from "lucide-react";
 import { useEffect } from "react";
 import { useState } from "react";
 import { backendApi } from "../lib/utilities/vars";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import Loader from "../components/Loader";
 import DeleteSong from "../components/features/DeleteSong";
+import { Edit } from "lucide-react";
 
 export default function DetailSongPage() {
     const { id } = useParams()
     const navigate = useNavigate()
 
     const [isLoading, setIsLoading] = useState(false)
-
 
     const [song, setSong] = useState({
         title: '',
@@ -91,8 +91,11 @@ export default function DetailSongPage() {
                             </div>
                         </div>
                     </div>
-                    <DeleteSong id={id}
-                        navigate={navigate} />
+                    <div className="d-flex gap-2 mb-3">
+                        <Link to={`/update-song/${id}`} className="btn border text-bg-primary bg-gradient">Modifica <Edit /></Link>
+                        <DeleteSong id={id}
+                            navigate={navigate} />
+                    </div>
                 </>
             }
         </section>

@@ -6,6 +6,7 @@ import AppLayout from "./layouts/AppLayout"
 import NotFound from "./pages/NotFound"
 import DetailSongPage from "./pages/DetailSongPage"
 import NewSongPage from "./pages/NewSongPage"
+import UpdateSongPage from "./pages/UpdateSongPage"
 
 function App() {
 
@@ -19,6 +20,7 @@ function App() {
             <Route path="/songs" element={<SongsPage />} />
             <Route path="/songs/:id" element={<DetailSongPage />} />
             <Route path="/new-song" element={<NewSongPage />} />
+            <Route path="/update-song/:id" element={<UpdateSongPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
