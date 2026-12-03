@@ -1,7 +1,9 @@
 import { Trash } from "lucide-react";
 import { backendApi } from "../../lib/utilities/vars";
+import { toast } from "react-toastify";
+import { Slide } from "react-toastify";
 
-export default function DeleteSong({ id }) {
+export default function DeleteSong({ id, navigate }) {
 
 
     const handleDelete = async (e) => {
@@ -11,12 +13,18 @@ export default function DeleteSong({ id }) {
         const cancelConfirmed = confirm('Stai per eliminare questo elemento.\nVuoi procedere?')
         if (!cancelConfirmed) return;
 
-        const response = await fetch(`${backendApi}songs/${id}`, {
+
+        await fetch(`${backendApi}songs/${id}`, {
             method: 'DELETE',
         })
-        console.log(response.status)
 
-
+        navigate('/songs')
+        toast.success('Cancellato con successo', {
+            position: "bottom-left",
+            autoClose: 4000,
+            theme: "light",
+            transition: Slide,
+        });
     }
 
     return (

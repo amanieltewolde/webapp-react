@@ -37,7 +37,7 @@ export default function DetailSongPage() {
             try {
 
                 // Fake delay
-                await new Promise(resolve => setTimeout(resolve, 3000));
+                // await new Promise(resolve => setTimeout(resolve, 3000));
 
                 const response = await fetch(`${backendApi}songs/${id}`);
                 if (!response.ok) {
@@ -91,7 +91,8 @@ export default function DetailSongPage() {
                             </div>
                         </div>
                     </div>
-                    <DeleteSong id={id} />
+                    <DeleteSong id={id}
+                        navigate={navigate} />
                 </>
             }
         </section>
