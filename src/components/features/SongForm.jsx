@@ -3,7 +3,7 @@ import { useNavigate } from "react-router"
 import { backendApi } from "../../lib/utilities/vars"
 import { useEffect } from "react"
 
-export default function SongForm() {
+export default function SongForm({ updateId }) {
     const navigate = useNavigate()
 
     const [fields, setFields] = useState({
@@ -24,11 +24,26 @@ export default function SongForm() {
             const data = await response.json()
 
             setGenres(data)
+
+            if (updateId) {
+                const response = await fetch(`${backendApi}songs/${updateId}`)
+
+                const data = await response.json()
+
+                setFields(prev => ({
+                    ...prev,
+                    title: data.title,
+                    artist: data.artist,
+                    lyrics: data.lyrics,
+                    releaseDate: data.releaseDate,
+                    genreId: data.genre.id,
+                }))
+            }
         }
 
         getGenres()
 
-    }, [])
+    }, [updateId])
 
     async function handleSubmit(e) {
         e.preventDefault()
@@ -93,13 +108,13 @@ export default function SongForm() {
             </div>
 
             <div className="mb-3">
-                <label className="form-label" htmlFor="lyrics">Testo<span className="fw-light"> (Opzionale)</span></label>
+                <label className="form-label" htmlFor="lyrics">Testo{!updateId && <span className="fw-light"> (Opzionale)</span>}</label>
 
                 <textarea rows={5} className="form-control" type="text" name="" id="lyrics" value={fields.lyrics} onChange={e => setFields(prev => ({ ...prev, lyrics: e.target.value }))} ></textarea>
             </div>
 
             <div className="d-grid col-6 mx-auto mt-5">
-                <button className="btn text-bg-dark border rounded-3 bg-gradient">Aggiungi Brano</button>
+                <button className="btn text-bg-dark border rounded-3 bg-gradient">{updateId ? 'Applica modifiche' : 'Aggiungi Brano'}</button>
             </div>
         </form>
     )
