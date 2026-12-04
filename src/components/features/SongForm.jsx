@@ -16,6 +16,11 @@ export default function SongForm({ updateId }) {
 
     const [genres, setGenres] = useState([])
 
+    const setCall = {
+        url: `${backendApi}songs${updateId ? '/' + updateId : ''}`,
+        method: updateId ? 'PATCH' : 'POST',
+    }
+
     useEffect(() => {
 
         async function getGenres() {
@@ -26,7 +31,7 @@ export default function SongForm({ updateId }) {
             setGenres(data)
 
             if (updateId) {
-                const response = await fetch(`${backendApi}songs/${updateId}`)
+                const response = await fetch(setCall.url)
 
                 const data = await response.json()
 
@@ -43,13 +48,15 @@ export default function SongForm({ updateId }) {
 
         getGenres()
 
-    }, [updateId])
+    }, [setCall.url, updateId])
 
     async function handleSubmit(e) {
         e.preventDefault()
 
-        const response = await fetch(`${backendApi}songs`, {
-            method: 'POST',
+
+
+        const response = await fetch(setCall.url, {
+            method: setCall.method,
             headers: {
                 'Content-Type': 'application/json'
             },
