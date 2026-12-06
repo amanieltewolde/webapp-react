@@ -54,12 +54,21 @@ export default function SongForm({ updateId }) {
     async function handleSubmit(e) {
         e.preventDefault()
 
+        const formData = new FormData();
+
+        for (const key in fields) {
+            if (!fields[key]) continue;
+            formData.append(key, fields[key])
+        }
+
+        // return console.log(Object.fromEntries(formData))
+
         const response = await fetch(setCall.url, {
             method: setCall.method,
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(fields)
+            // headers: {
+            //     'Content-Type': 'application/json'
+            // },
+            body: formData,
         })
         const data = await response.json()
 
