@@ -12,6 +12,7 @@ export default function SongForm({ updateId }) {
         lyrics: '',
         releaseDate: new Date().getFullYear(),
         genreId: 0,
+        image: null,
     })
 
     const [genres, setGenres] = useState([])
@@ -39,7 +40,7 @@ export default function SongForm({ updateId }) {
                     ...prev,
                     title: data.title,
                     artist: data.artist,
-                    lyrics: data.lyrics,
+                    lyrics: data.lyrics || '',
                     releaseDate: data.releaseDate,
                     genreId: data.genre.id,
                 }))
@@ -52,8 +53,6 @@ export default function SongForm({ updateId }) {
 
     async function handleSubmit(e) {
         e.preventDefault()
-
-
 
         const response = await fetch(setCall.url, {
             method: setCall.method,
@@ -98,7 +97,7 @@ export default function SongForm({ updateId }) {
 
             <div className="mb-3 row">
                 <div className="col">
-                    <label htmlFor="genre">
+                    <label htmlFor="genre" className="form-label">
                         Genere
                     </label>
                 </div>
@@ -114,14 +113,23 @@ export default function SongForm({ updateId }) {
                 </div>
             </div>
 
+            <div className="mb-3 row">
+                <div className="col">
+                    <label className="form-label" htmlFor="image">Artwork {!updateId && <span className="fw-light">(Opzionale)</span>}</label>
+                </div>
+                <div className="col-auto">
+                    <input className="form-control" type="file" id="image" onChange={e => setFields(prev => ({ ...prev, image: e.target.files[0] }))} />
+                </div>
+            </div>
+
             <div className="mb-3">
-                <label className="form-label" htmlFor="lyrics">Testo{!updateId && <span className="fw-light"> (Opzionale)</span>}</label>
+                <label className="form-label" htmlFor="lyrics">Testo {!updateId && <span className="fw-light">(Opzionale)</span>}</label>
 
                 <textarea rows={5} className="form-control" type="text" name="" id="lyrics" value={fields.lyrics} onChange={e => setFields(prev => ({ ...prev, lyrics: e.target.value }))} ></textarea>
             </div>
 
-            <div className="d-grid col-6 mx-auto mt-5">
-                <button className="btn text-bg-dark border rounded-3 bg-gradient">{updateId ? 'Applica modifiche' : 'Aggiungi Brano'}</button>
+            <div className="row py-3">
+                <button type="submit" className="col-6 mx-auto btn text-bg-dark border rounded-3 bg-gradient">{updateId ? 'Applica modifiche' : 'Aggiungi Brano'}</button>
             </div>
         </form>
     )
