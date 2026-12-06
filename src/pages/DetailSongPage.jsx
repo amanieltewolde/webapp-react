@@ -23,6 +23,7 @@ export default function DetailSongPage() {
         genre: {
             name: '',
         },
+        image: null,
     })
 
     const [isLyricsVisible, setIsLyricsVisible] = useState(false)
@@ -67,15 +68,20 @@ export default function DetailSongPage() {
                 :
                 <>
                     <div className="container card border my-3 rounded-4 text-bg-dark bg-gradient">
-                        <div className="card-body">
-                            <div className="my-2 p-3 d-flex align-items-center gap-5">
-                                <EighthNotes size={200} />
-                                <div className="flex-grow-1">
-                                    <span className="fw-bold">Brano</span>
-                                    <h3 className="card-title fw-bold display-1">{song.title}</h3>
-                                    <p>{song.releaseDate}</p>
-                                    <p className="text-end">{song.genre.name}</p>
+                        <div className="my-2 p-3 d-flex align-items-center gap-5">
+                            {song.image ?
+                                <div className="col">
+                                    <div className="ratio ratio-1x1">
+                                        <img className="img-fluid rounded object-fit-cover" src={backendApi + song.image} alt={song.title} />
+                                    </div>
                                 </div>
+                                :
+                                (<EighthNotes size={200} />)}
+                            <div className="card-body flex-grow-1">
+                                <span className="fw-bold">Brano</span>
+                                <h3 className="card-title fw-bold display-1">{song.title}</h3>
+                                <p>{song.releaseDate}</p>
+                                <p className="card-text text-end">{song.genre.name}</p>
                             </div>
                         </div>
                         <div className="d-flex">
