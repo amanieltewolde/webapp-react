@@ -17,6 +17,8 @@ export default function SongForm({ updateId }) {
 
     const [genres, setGenres] = useState([])
 
+    const [actualImage, setActualImage] = useState(null)
+
     const setCall = {
         url: `${backendApi}songs${updateId ? '/' + updateId : ''}`,
         method: updateId ? 'PATCH' : 'POST',
@@ -44,6 +46,7 @@ export default function SongForm({ updateId }) {
                     releaseDate: data.releaseDate,
                     genreId: data.genre.id,
                 }))
+                setActualImage(data.image)
             }
         }
 
@@ -122,9 +125,12 @@ export default function SongForm({ updateId }) {
                 </div>
             </div>
 
-            <div className="mb-3 row">
+            <div className="mb-3 row d-flex align-items-center">
                 <div className="col">
                     <label className="form-label" htmlFor="image">Artwork {!updateId && <span className="fw-light">(Opzionale)</span>}</label>
+                    {updateId && actualImage && <div className="text-center">
+                        <img className="rounded object-fit-cover" width={150} height={150} src={backendApi + actualImage} alt={fields.title} />
+                    </div>}
                 </div>
                 <div className="col-auto">
                     <input className="form-control" type="file" id="image" onChange={e => setFields(prev => ({ ...prev, image: e.target.files[0] }))} />
