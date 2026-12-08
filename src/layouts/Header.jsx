@@ -2,19 +2,20 @@ import { House } from "lucide-react";
 import { EighthNote } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { pagesRoutes } from "../lib/utilities/vars";
+import AdminAvatar from "../components/AdminAvatar";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function Header() {
+    const { isAuthenticated } = useAuth0()
     return (
-        <header className="bg-black">
-            <div className="p-2 d-flex justify-content-between align-items-center">
-                <div>
-                    <Link to='/' ><EighthNote className="text-bg-dark rounded rounded-5 p-1" size={30} /></Link>
-                    <Link to='/' ><House className="btn btn-outline-light rounded rounded-5 p-2" size={40} /></Link>
-                </div>
-                <div className="d-flex gap-3">
-                    {pagesRoutes.map(page => <NavLink className={({ isActive }) => `btn ${isActive ? 'text-light fw-bold' : ''}`} key={page.path} to={page.path}>{page.label}</NavLink>)}
-                </div>
-
+        <header className="bg-black p-2 d-flex justify-content-between">
+            <div className="d-flex gap-2 align-items-center">
+                <Link to='/' ><EighthNote className="text-bg-dark rounded rounded-5 p-1" size={30} /></Link>
+                <Link to='/' ><House className="btn btn-outline-light rounded rounded-5 p-2" size={40} /></Link>
+                {isAuthenticated && <AdminAvatar />}
+            </div>
+            <div className="d-flex gap-3">
+                {pagesRoutes.map(page => <NavLink className={({ isActive }) => `btn ${isActive ? 'text-light fw-bold' : ''}`} key={page.path} to={page.path}>{page.label}</NavLink>)}
             </div>
         </header>
     )
