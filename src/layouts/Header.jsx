@@ -9,21 +9,38 @@ import { Slide } from "react-toastify";
 import { useEffect } from "react";
 
 export default function Header() {
-    const { isAuthenticated, logout } = useAuth0()
-    useEffect(() => {
-        if (isAuthenticated) {
-            toast.info('Bentornato', {
-                toastId: 'Welcome Toast',
-                position: "bottom-left",
-                transition: Slide,
-            })
-        }
-    }, [isAuthenticated])
+    const { isAuthenticated, logout, isLoading } = useAuth0()
 
+    // Gestione side effect del toast con localstorage(toast solo dopo login)
+    useEffect(() => {
+        if (!isLoading) {
+            if (isAuthenticated) {
+                if (!localStorage.getItem('WelcomeToast')) {
+                    localStorage.setItem('WelcomeToast', 'true');
+
+                    toast.info('Bentornato', {
+                        toastId: 'Welcome Toast',
+                        position: "bottom-left",
+                        transition: Slide,
+                    })
+                }
+            } else {
+                localStorage.removeItem('WelcomeToast')
+            }
+        }
+    }, [isLoading, isAuthenticated])
+
+    // evento Log out
     const handleLogOut = () => {
+
+        // conferma per la disconnessione
         const logOutConfirmed = confirm('Stai per disconnetterti.\n Vuoi procedere?')
 
         if (!logOutConfirmed) return;
+
+        localStorage.removeItem('WelcomeToast');
+
+        // hook Auth0(chiusura sessione application e server autenticazione auth0)
         logout();
     }
 
