@@ -2,9 +2,11 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 import { backendApi } from "../../lib/utilities/vars"
 import { useEffect } from "react"
+import { useAuth0 } from "@auth0/auth0-react"
 
 export default function SongForm({ updateId }) {
     const navigate = useNavigate()
+    const { isLoading, isAuthenticated } = useAuth0()
 
     const [fields, setFields] = useState({
         title: '',
@@ -24,8 +26,8 @@ export default function SongForm({ updateId }) {
         method: updateId ? 'PATCH' : 'POST',
     }
 
+    // Gestione side effect per fetch(POST o PATCH)
     useEffect(() => {
-
         async function getGenres() {
             const response = await fetch(`${backendApi}genres`)
 
@@ -54,6 +56,11 @@ export default function SongForm({ updateId }) {
 
     }, [setCall.url, updateId])
 
+    // Gestione side effect del redirect di pagina in mancanza di autenticazione
+    useEffect(() => {
+        if (!isAuthenticated && !isLoading) navigate('/404');
+    }, [isAuthenticated, isLoading, navigate])
+
     async function handleSubmit(e) {
         e.preventDefault()
 
@@ -77,6 +84,8 @@ export default function SongForm({ updateId }) {
 
         navigate(`/songs/${data.id}`)
     }
+
+
     return (
         <form onSubmit={handleSubmit} className="my-3 p-3 rounded-4 text-bg-dark bg-gradient">
             <div className="mb-3 row">
