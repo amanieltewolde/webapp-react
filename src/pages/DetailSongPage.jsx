@@ -8,10 +8,12 @@ import { Link, useNavigate, useParams } from "react-router";
 import Loader from "../components/Loader";
 import DeleteSong from "../components/features/DeleteSong";
 import { Edit } from "lucide-react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function DetailSongPage() {
     const { id } = useParams()
     const navigate = useNavigate()
+    const { isAuthenticated } = useAuth0()
 
     const [isLoading, setIsLoading] = useState(false)
 
@@ -70,11 +72,7 @@ export default function DetailSongPage() {
                     <div className="container card border my-3 rounded-4 text-bg-dark bg-gradient">
                         <div className="my-2 p-3 d-flex align-items-center gap-5">
                             {song.image ?
-                                <div className="col">
-                                    <div className="ratio ratio-1x1">
-                                        <img className="img-fluid rounded object-fit-cover" src={backendApi + song.image} alt={song.title} />
-                                    </div>
-                                </div>
+                                <img width={200} height={200} className="rounded object-fit-cover" src={backendApi + song.image} alt={song.title} />
                                 :
                                 (<EighthNotes size={200} />)}
                             <div className="card-body flex-grow-1">
@@ -97,11 +95,11 @@ export default function DetailSongPage() {
                             </div>
                         </div>
                     </div>
-                    <div className="d-flex gap-2 mb-3">
+                    {isAuthenticated && <div className="d-flex gap-2 mb-3">
                         <Link to={`/update-song/${id}`} className="btn border text-bg-primary bg-gradient">Modifica <Edit /></Link>
                         <DeleteSong id={id}
                             navigate={navigate} />
-                    </div>
+                    </div>}
                 </>
             }
         </section>
