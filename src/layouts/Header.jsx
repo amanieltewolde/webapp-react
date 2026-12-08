@@ -9,16 +9,23 @@ import { Slide } from "react-toastify";
 import { useEffect } from "react";
 
 export default function Header() {
-    const { isAuthenticated } = useAuth0()
+    const { isAuthenticated, logout } = useAuth0()
     useEffect(() => {
         if (isAuthenticated) {
             toast.info('Bentornato', {
                 toastId: 'Welcome Toast',
-                position: "bottom-right",
+                position: "bottom-left",
                 transition: Slide,
             })
         }
     }, [isAuthenticated])
+
+    const handleLogOut = () => {
+        const logOutConfirmed = confirm('Stai per disconnetterti.\n Vuoi procedere?')
+
+        if (!logOutConfirmed) return;
+        logout();
+    }
 
     return (
         <header className="bg-black p-2 d-flex justify-content-between">
@@ -29,6 +36,7 @@ export default function Header() {
             </div>
             <div className="d-flex gap-3">
                 {pagesRoutes.map(page => <NavLink className={({ isActive }) => `btn ${isActive ? 'text-light fw-bold' : ''}`} key={page.path} to={page.path}>{page.label}</NavLink>)}
+                {isAuthenticated && <button onClick={handleLogOut} className="btn text-bg-light fw-bold">Log out</button>}
             </div>
         </header>
     )
