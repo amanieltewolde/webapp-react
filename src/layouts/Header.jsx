@@ -32,10 +32,11 @@ export default function Header() {
             <div className="d-flex gap-2 align-items-center">
                 <Link to='/' ><EighthNote className="text-bg-dark rounded rounded-5 p-1" size={30} /></Link>
                 <Link to='/' ><House className="btn btn-outline-light rounded rounded-5 p-2" size={40} /></Link>
-                {isAuthenticated && < AdminAvatar />}
+                {isAuthenticated && <AdminAvatar />}
             </div>
             <div className="d-flex gap-3">
-                {pagesRoutes.map(page => <NavLink className={({ isActive }) => `btn ${isActive ? 'text-light fw-bold' : ''}`} key={page.path} to={page.path}>{page.label}</NavLink>)}
+                {pagesRoutes.map(page => (page.isPublic || isAuthenticated) &&
+                    <NavLink className={({ isActive }) => `btn ${isActive ? 'text-light fw-bold' : ''}`} key={page.path} to={page.path}>{page.label}</NavLink>)}
                 {isAuthenticated && <button onClick={handleLogOut} className="btn text-bg-light fw-bold">Log out</button>}
             </div>
         </header>
